@@ -4,12 +4,17 @@ const save = (file,data) => writeFileSync(file,data+'\n')
 const site = 'https://' + (existsSync('CNAME') ? read('CNAME') : 'nuaaflash.github.io')
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function paragraph(text){
+  const photo=text.match(/^!\[([^\]]+)\]\((assets\/[a-z0-9-]+\.(?:jpg|webp|png))\)$/)
+  if(photo){
+    if(!existsSync(photo[2])) throw Error(photo[2])
+    return '<figure class="essay-photo"><img src="'+photo[2]+'" alt="'+esc(photo[1])+'"></figure>'
+  }
   if(text.startsWith('## ')) return '<h2>'+esc(text.slice(3))+'</h2>'
   if(text.startsWith('> ')) return '<aside>'+esc(text.slice(2))+'</aside>'
   if(/^`[^`]+`$/.test(text)) return '<pre><code>'+esc(text.slice(1,-1))+'</code></pre>'
   const inline=esc(text).replace(/`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+|[a-z0-9-]+\.html)\)/g,
     (_,code,label,url)=>code ? '<code>'+code+'</code>' : '<a href="'+url+'">'+label+'</a>')
-  return '<p>'+inline+'</p>'
+  return '<p>'+inline.replace(/\\\r?\n/g,'<br>')+'</p>'
 }
 const posts = readdirSync('posts').filter(f=>f.endsWith('.md')).map(f=>{
   const [head,...paragraphs]=read('posts/'+f).split(/\r?\n\s*\r?\n/)
@@ -35,7 +40,7 @@ const paths={
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
 const bio=`<div class="bio"><p>${icon('work')}Staff Engineer · 三星（电子）中国研发中心</p><p>${icon('school')}南京航空航天大学 · 16 院</p><p>${icon('pin')}中国 · 南京</p></div>
 <a class="red" target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=95447366028&amp;type=54"><b>小红书</b> Shelhan · 95447366028 ↗</a>`
-const intro='我是 Shelhan，生活在南京的工程师。在这里分享技术文章和试用录屏。'
+const intro='我是 Shelhan，生活在南京的工程师。在这里分享技术文章、试用录屏和一些旧作。'
 function page(file,name,body,desc=intro,img='nanjing.jpg'){
  const title=name==='首页'?'Shelhan 的个人博客':name+' · Shelhan'
  save(file,`<!doctype html>
