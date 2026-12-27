@@ -55,6 +55,11 @@ footer.wrap{border-top:1px solid var(--line);margin-top:72px;padding:25px 0 40px
 .reading img,video{width:100%;display:block;border-radius:15px;margin:30px 0;max-height:78vh;background:#111}
 .reading p{color:var(--text);margin:18px 0;line-height:2;font-size:17px}
 .reading h2{margin-top:36px}
+.reading aside{margin:22px 0;padding:12px 16px;border-left:3px solid var(--blue);background:var(--pale);color:var(--text);font-size:15px}
+.reading code{font:0.9em/1.7 Consolas,monospace;overflow-wrap:anywhere}
+.reading p code{padding:2px 5px;background:var(--pale);border-radius:4px}
+.reading pre{background:var(--pale);padding:14px 18px;white-space:pre-wrap;border-radius:10px}
+.reading p a:hover{text-decoration:underline}
 .row{gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
 .row time{flex:none}
 dialog{border:0;background:var(--bg);color:var(--ink);padding:0;width:min(540px,92%);border-radius:16px}

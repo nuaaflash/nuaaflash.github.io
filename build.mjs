@@ -3,12 +3,21 @@ const read = f => readFileSync(f,'utf8').trim()
 const save = (file,data) => writeFileSync(file,data+'\n')
 const site = 'https://' + (existsSync('CNAME') ? read('CNAME') : 'nuaaflash.github.io')
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function paragraph(text){
+  if(text.startsWith('## ')) return '<h2>'+esc(text.slice(3))+'</h2>'
+  if(text.startsWith('> ')) return '<aside>'+esc(text.slice(2))+'</aside>'
+  if(/^`[^`]+`$/.test(text)) return '<pre><code>'+esc(text.slice(1,-1))+'</code></pre>'
+  const inline=esc(text).replace(/`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+|[a-z0-9-]+\.html)\)/g,
+    (_,code,label,url)=>code ? '<code>'+code+'</code>' : '<a href="'+url+'">'+label+'</a>')
+  return '<p>'+inline+'</p>'
+}
 const posts = readdirSync('posts').filter(f=>f.endsWith('.md')).map(f=>{
   const [head,...paragraphs]=read('posts/'+f).split(/\r?\n\s*\r?\n/)
-  const [date,title,img,summary,video,duration,poster]=head.split(/\r?\n/)
+  const [published,title,img,summary,video,duration,poster]=head.split(/\r?\n/)
+  const date=published.slice(0,10)
   if(!summary || !existsSync('assets/'+img) || (video && video!=='game' && !existsSync('assets/'+video))) throw Error(f)
   return {date,title:esc(title),img,summary:esc(summary),video,duration,poster,url:f.replace(/\.md$/,'.html'),type:video==='game'?'游戏':video&&!poster?'录屏':'文章',
-    body:paragraphs.map(p=>p.startsWith('## ')?'<h2>'+esc(p.slice(3))+'</h2>':'<p>'+esc(p)+'</p>').join('\n')}
+    published,body:paragraphs.map(paragraph).join('\n')}
 }).sort((a,b)=>b.date.localeCompare(a.date)||b.url.localeCompare(a.url))
 const paths={
  search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
@@ -75,4 +84,4 @@ ${p.type==='录屏'?player(p):p.type==='游戏'?play:''}${body}
 <a href="archive.html">浏览全部内容 →</a></article>`,p.summary,p.img)
 }
 save('feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Shelhan</title><link>${site}/</link><description>${intro}</description>
-${posts.map(p=>`<item><title>${p.title}</title><guid>${site}/${p.url}</guid><link>${site}/${p.url}</link><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${p.summary}</description></item>`).join('\n')}</channel></rss>`)
+${posts.map(p=>`<item><title>${p.title}</title><guid>${site}/${p.url}</guid><link>${site}/${p.url}</link><pubDate>${new Date(p.published).toUTCString()}</pubDate><description>${p.summary}</description></item>`).join('\n')}</channel></rss>`)
