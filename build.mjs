@@ -18,10 +18,12 @@ function paragraph(text){
 }
 const posts = readdirSync('posts').filter(f=>f.endsWith('.md')).map(f=>{
   const [head,...paragraphs]=read('posts/'+f).split(/\r?\n\s*\r?\n/)
-  const [published,title,img,summary,video,duration,poster]=head.split(/\r?\n/)
+  const [published,title,img,summary,video,detail,poster]=head.split(/\r?\n/)
   const date=published.slice(0,10)
   if(!summary || !existsSync('assets/'+img) || (video && video!=='game' && !existsSync('assets/'+video))) throw Error(f)
-  return {date,title:esc(title),img,summary:esc(summary),video,duration,poster,url:f.replace(/\.md$/,'.html'),type:video==='game'?'游戏':video&&!poster?'录屏':'文章',
+  const game=video==='game'?f.replace(/\.md$/, '/index.html'):null
+  if(game && !existsSync(game)) throw Error(game)
+  return {date,game,action:game?esc(detail||"立即试玩"):null,title:esc(title),img,summary:esc(summary),video,duration:game?null:detail,poster,url:f.replace(/\.md$/,'.html'),type:video==='game'?'游戏':video&&!poster?'录屏':'文章',
     published,body:paragraphs.map(paragraph).join('\n')}
 }).sort((a,b)=>b.date.localeCompare(a.date)||b.url.localeCompare(a.url))
 const paths={
@@ -63,7 +65,7 @@ function page(file,name,body,desc=intro,img='nanjing.jpg'){
 }
 const hero=`<section class="hero"><div><h1>你好，我是 <em>Shelhan</em></h1>${bio}</div><img src="assets/nanjing.jpg" width="1440" height="720" alt="南京长江大桥水彩画"></section>`
 page('index.html','首页',hero+`<section class="heading"><h2>最近更新</h2><div class="filters">${['全部','文章','录屏','游戏'].map(t=>`<button aria-pressed="${t==='全部'}">${t}</button>`).join('')}</div></section>
-<div class="grid">${posts.map(p=>`<article class="card" data-type="${p.type}" data-video="${!!p.poster}"><a class="cover" aria-label="${p.type==='游戏'?'开始游戏':p.title}" href="${p.type==='游戏'?'santa/index.html':p.url}"><img src="assets/${p.img}" alt="">${p.type==='游戏'?'<span>立即试玩 ↗</span>':p.video?`<i>▶</i><span>${p.duration||'录屏'}</span>`:''}</a>
+<div class="grid">${posts.map(p=>`<article class="card" data-type="${p.type}" data-video="${!!p.poster}"><a class="cover" aria-label="${p.game?'开始体验 '+p.title:p.title}" href="${p.game||p.url}"><img src="assets/${p.img}" alt="">${p.type==='游戏'?'<span>立即试玩 ↗</span>':p.video?`<i>▶</i><span>${p.duration||'录屏'}</span>`:''}</a>
 <a href="${p.url}"><div class="meta"><strong>${icon(p.type)}${p.type}${p.poster?" + 录屏":""}</strong> · <time>${p.date.replaceAll('-','.')}</time></div>
 <h3>${p.title}</h3><p>${p.summary}</p></a></article>`).join('')}</div><p id="empty" hidden>暂时还没有相关内容。</p>`)
 page('archive.html','归档',`<section class="reading"><h1>归档</h1>${posts.map(p=>`<a class="row" href="${p.url}"><time>${p.date}</time>${icon(p.type)}${p.title}</a>`).join('')}</section>`)
@@ -71,7 +73,7 @@ page('about.html','关于我',hero+`<article class="reading about"><h2>关于这
 function player(p){
   return `<video controls playsinline preload="none" poster="assets/${p.poster||p.img}" src="assets/${p.video}"></video>`
 }
-const play = '<a class="play" href="santa/index.html">立即试玩圣诞轰炸机 ↗</a>'
+const play = p => `<a class="play" href="${p.game}">${p.action} ↗</a>`
 const timeline = `<figure class="timeline">
 <figcaption>两项任务的运行时间 <small>12 月 27 日 · 南京时间</small></figcaption>
 <div>新闻报告 · 118 秒</div><div class="track"><i style="width:37.7%"></i></div>
@@ -86,7 +88,7 @@ for(const p of posts){
     .replace('<p>[timeline]</p>',timeline).replace('<p>[references]</p>',references)
   page(p.url,p.title,`<article class="reading"><a href="index.html">← 返回首页</a>
 <h1>${p.title}</h1><small>Shelhan · ${p.date} · ${p.type}${p.poster?' + 录屏':''}</small>
-${p.type==='录屏'?player(p):p.type==='游戏'?play:''}${body}
+${p.type==='录屏'?player(p):p.game?play(p):''}${body}
 <a href="archive.html">浏览全部内容 →</a></article>`,p.summary,p.img)
 }
 save('feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Shelhan</title><link>${site}/</link><description>${intro}</description>

@@ -3,6 +3,7 @@
 santa.jpg
 用 DeepSeek Harness 做的 3D 圣诞小游戏。驾驶飞机飞过雪夜小镇，把礼物投进烟囱。
 game
+立即试玩圣诞轰炸机
 
 平安夜晚上七点十分，我突发奇想，叫 DeepSeek Harness 给我做个圣诞游戏。圣诞老人开轰炸机，往烟囱里扔礼物。
 
