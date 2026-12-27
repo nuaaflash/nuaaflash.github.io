@@ -38,6 +38,7 @@ h1{font:normal clamp(58px,6.1vw,115px)/1.15 "STKaiti",KaiTi,"Songti SC",serif;ma
 .primary:after{content:"";position:absolute;inset:4px 10px;border:1px solid #785119aa;border-radius:9px}
 .primary:hover{transform:translateY(-3px);color:#33210e;filter:brightness(1.15)}
 .meta{margin-top:19px;color:#d4d8e1;font:14px system-ui;letter-spacing:2px}
+.landscape-hint{display:none}
 .houses{position:absolute;bottom:5vh;gap:clamp(26px,4vw,80px)}
 .houses button{gap:12px;font-size:17px;color:#f0d9b1;letter-spacing:2px;text-shadow:0 2px 4px black}
 .crest{width:44px;color:#f6d390;filter:drop-shadow(0 3px 6px #020513);transition:.35s}
@@ -110,6 +111,11 @@ main{padding:90px 13px 20px}
 h2{font-size:23px}
 .options button{font-size:16px;gap:12px;padding:15px 12px}
 .result h1{font-size:42px}
+}
+@media (orientation:portrait) and (max-width:740px) and (pointer:coarse){
+ [data-page=home] main{padding-top:clamp(22svh,100svh - 440px,39svh)}
+ .landscape-hint{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:9px;color:var(--gold);font-size:14px;letter-spacing:.1em}
+ .landscape-hint svg{width:18px;height:18px}
 }
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
 .scene{width:210px;color:var(--gold);stroke-width:1.3;filter:drop-shadow(0 0 7px #ffc57b66)}

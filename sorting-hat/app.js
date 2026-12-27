@@ -29,7 +29,9 @@ const primary=(id,label,k='wand')=>`<button class="primary" id="${id}">${icon(k)
 function houseRow(){return '<div class="houses">'+houses.map(([name],i)=>`<button data-house="${i}">${crest(i)}${name}</button>`).join('')+'</div>'}
 function home(){
  fadeSound();answers=[]
- view('home',`<section class="hero"><div class="eyebrow">THE SORTING HAT</div><h1>分院帽测试</h1>${rule}<p>戴上分院帽，发现你真正属于的学院</p>${primary('start','开始分院')}<div class="meta"><button id="mode" title="切换答题模式"></button></div></section>${houseRow()}`)
+ view('home',`<section class="hero"><div class="eyebrow">THE SORTING HAT</div><h1>分院帽测试</h1>${rule}<p>戴上分院帽，发现你真正属于的学院</p>${primary('start','开始分院')}<div class="meta"><button id="mode" title="切换答题模式"></button></div>
+ <small class="landscape-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="10" width="20" height="12" rx="2.5"/><path d="M19 15v2M5 7a8 8 0 0 1 13-2l1 2m0-4v4h-4"/></svg>横屏体验更佳</small>
+ </section>${houseRow()}`)
  const mode=()=>{$('#mode').textContent=(full?'完整 28 题 · 约 8 分钟':'随机 8 题 · 约 3 分钟')+'　⇄'}
  // Pick the random set once so the prefetched image matches the first question.
  function prepareHome(){
