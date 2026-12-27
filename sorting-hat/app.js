@@ -31,8 +31,15 @@ function home(){
  fadeSound();answers=[]
  view('home',`<section class="hero"><div class="eyebrow">THE SORTING HAT</div><h1>分院帽测试</h1>${rule}<p>戴上分院帽，发现你真正属于的学院</p>${primary('start','开始分院')}<div class="meta"><button id="mode" title="切换答题模式"></button></div></section>${houseRow()}`)
  const mode=()=>{$('#mode').textContent=(full?'完整 28 题 · 约 8 分钟':'随机 8 题 · 约 3 分钟')+'　⇄'}
- mode()
- $('#mode').onclick=()=>{full=!full;mode()}
+ // Pick the random set once so the prefetched image matches the first question.
+ function prepareHome(){
+  mode()
+  prepare()
+  sceneImages.clear()
+  if(document.readyState==='complete')warmFirst()
+ }
+ prepareHome()
+ $('#mode').onclick=()=>{full=!full;prepareHome()}
  $('#start').onclick=start
 }
 $('#brand').onclick=()=>{
@@ -80,4 +87,5 @@ function reading(){
  $('#skip').onclick=()=>{fadeSound();result()};next()
 }
 $('#dust').innerHTML=Array.from({length:64},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:-${Math.random()*10}s"></i>`).join('')
+window.addEventListener('load',warmFirst,{once:true})
 home()
