@@ -1,0 +1,28 @@
+<figure class="lab" id="road">
+  <figcaption>六道题，怎么分？<small>教学示例 · 匀速行驶，参数为讲解设定</small></figcaption>
+  <svg viewBox="0 0 600 212" role="img" aria-label="小车从左向右开，右边虚线是信号边界。下方横条表示各自的用时。">
+    <rect width="600" height="109" rx="12" fill="#ddf2ff"/>
+    <path d="M0 67L88 30 180 60 280 22 382 52 476 28 600 63V99H0Z" fill="#abdcce"/>
+    <path d="M0 76H600" stroke="#52657a" stroke-width="40"/>
+    <path d="M0 80H600" stroke="white" stroke-width="3" stroke-dasharray="18 10"/>
+    <path d="M216 56L225 17 234 56M220 42H231" fill="none" stroke="#23577e" stroke-width="4"/>
+    <path d="M214 9q-9 9 0 18m22-18q9 9 0 18M207 4q-14 14 0 28m36-28q14 14 0 28" fill="none" stroke="#1474c8" stroke-width="3"/>
+    <path d="M510 0V109" stroke="#b9412a" stroke-width="4" stroke-dasharray="6 4"/>
+    <text x="495" y="28" text-anchor="end" fill="#823525">信号边界</text>
+    <g id="car" transform="translate(48 0)">
+      <path d="M-33 77V61L-22 58 -12 43H8L20 58 33 62V77Z" fill="#ffbf46" stroke="#293c56" stroke-width="3"/>
+      <path d="M-14 57L-8 48H6L13 57Z" fill="#fff"/>
+      <circle cx="-20" cy="77" r="7" fill="#223451"/><circle cx="19" cy="77" r="7" fill="#223451"/>
+    </g>
+    <g fill="currentColor"><text x="0" y="149">路边</text><text x="0" y="191">车上</text></g>
+    <rect id="fixed" x="76" y="132" height="19" rx="4" fill="#367dd4"/>
+    <rect id="mobile" x="76" y="174" height="19" rx="4" fill="#119989"/>
+    <path id="clockMark" d="M76 122V203" stroke="currentColor" stroke-width="4" opacity="0"/>
+    <g text-anchor="end" fill="currentColor"><text id="ft" x="598" y="150"/><text id="mt" x="598" y="192"/></g>
+  </svg>
+  <label>车速 <output id="speedLabel"></output><input id="speed" type="range" min="4" max="24" value="12"></label>
+  <label>分给车的题数 <output id="jobsLabel"></output><input id="jobs" type="range" min="0" max="6" value="4"></label>
+  <div class="actions"><button type="button" id="run">跑一次</button><button type="button" id="best">找最快的分法</button></div>
+  <output id="verdict" aria-live="polite"></output>
+  <small>以两轮之间的中点为准。动画放慢 3 倍，下方竖线表示已过去的时间，播到任务完成或车辆离开。</small>
+</figure>

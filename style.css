@@ -118,3 +118,26 @@ nav{gap:10px;font-size:13px}
 .track{margin:5px 0 12px;background:var(--line);border-radius:5px}
 .track i{display:block;height:14px;border-radius:5px;background:#357ce0}
 .track:last-of-type i{background:#159785}
+
+.lab{margin:28px 0;padding:clamp(14px,4vw,28px);border-radius:18px;border:1px solid var(--line);background:var(--bg);box-shadow:0 6px 22px #2340660a;font-variant-numeric:tabular-nums}
+.lab figcaption{font-size:19px;font-weight:650;margin-bottom:16px}
+.lab small{font-weight:400;color:var(--muted);margin-top:6px}
+.lab svg{display:block;width:100%;height:auto;font:22px system-ui}
+.lab label{display:block;margin:12px 0}
+.lab label output,.meter b{float:right;font-weight:600}
+.lab input{width:100%;display:block;margin:0;height:36px;accent-color:var(--blue);cursor:pointer}
+.lab select{padding:6px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;color:inherit;background:var(--bg)}
+.lab>output{display:block;padding:14px;background:var(--pale);border-radius:10px;margin:16px 0 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{padding:6px 16px;border:1px solid var(--blue);border-radius:9px;color:var(--blue)}
+.actions button[aria-pressed=true],.actions button:hover,#run{color:white;background:#2066bf;border-color:#2066bf}
+.meter{margin:16px 0 0;font-size:15px;display:flow-root}
+.meter i{display:block;clear:both;background:#4384db;border-radius:5px;height:13px;margin-top:6px}
+.meter:last-of-type i{background:#159785}
+#euler svg{max-width:480px;margin:0 auto 20px}
+#euler path[id]{stroke:#91a3b7;stroke-width:8;stroke-dasharray:9 6;cursor:pointer;pointer-events:stroke}
+#euler path.on{stroke:#e28235;stroke-dasharray:none}
+#euler circle{fill:#216acc}
+#euler circle.odd{fill:#b94e11}
+#euler circle+text{fill:white;text-anchor:middle;dominant-baseline:central}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .35s}}

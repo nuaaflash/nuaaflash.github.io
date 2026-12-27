@@ -1,0 +1,14 @@
+<figure class="lab" id="euler">
+  <figcaption>一笔画实验<small>点虚线添加对角线，再点一次去掉。数字是各点的度数。</small></figcaption>
+  <svg viewBox="0 0 420 240" role="img" aria-label="四个角依次为 A、B、C、D 的矩形，交点不算顶点">
+    <path d="M76 38H344V202H76Z" fill="none" stroke="#4584da" stroke-width="6"/>
+    <path id="ac" d="M76 38L344 202"/><path id="bd" d="M344 38L76 202"/>
+    <g fill="currentColor" text-anchor="middle"><text x="30" y="46">A</text><text x="390" y="46">B</text><text x="390" y="210">C</text><text x="30" y="210">D</text></g>
+    <g transform="translate(76 38)"><circle r="23"/><text>2</text></g>
+    <g transform="translate(344 38)"><circle r="23"/><text>2</text></g>
+    <g transform="translate(344 202)"><circle r="23"/><text>2</text></g>
+    <g transform="translate(76 202)"><circle r="23"/><text>2</text></g>
+  </svg>
+  <div class="actions"><button aria-pressed="false" data-edge="ac">对角线 AC</button><button aria-pressed="false" data-edge="bd">对角线 BD</button></div>
+  <output aria-live="polite"></output>
+</figure>

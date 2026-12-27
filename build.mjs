@@ -76,7 +76,8 @@ const timeline = `<figure class="timeline">
 const references = `<p>模型能力见 <a href="https://github.com/OpenBMB/MiniCPM-o">MiniCPM-o 项目说明</a>。桌面端的实现可对照 <a href="https://github.com/OpenBMB/CPM-o-Desktop">CPM-o Desktop 源码</a>和<a href="https://github.com/OpenBMB/CPM-o-Desktop/blob/main/docs/architecture.md">架构文档</a>。</p>
 <p>本文时间取自 2026 年 12 月 27 日上午的一次本机会话，按任务创建和最后更新时间计算，四舍五入到秒。结果仅描述这次运行。</p>`
 for(const p of posts){
-  const body=p.body.replace('<p>[video]</p>',()=>player(p))
+  const body=p.body.replace(/<p>\[(road|euler|tsp|results)\]<\/p>/g,(_,name)=>read('figures/'+name+'.html'))
+    .replace('<p>[video]</p>',()=>player(p))
     .replace('<p>[timeline]</p>',timeline).replace('<p>[references]</p>',references)
   page(p.url,p.title,`<article class="reading"><a href="index.html">← 返回首页</a>
 <h1>${p.title}</h1><small>Shelhan · ${p.date} · ${p.type}${p.poster?' + 录屏':''}</small>
