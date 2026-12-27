@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圣诞轰炸机：平安夜的礼物空投 · Shelhan</title><meta name="description" content="用 DeepSeek Harness 做的 3D 圣诞小游戏。驾驶飞机飞过雪夜小镇，把礼物投进烟囱。">
+<link rel="canonical" href="https://nuaaflash.github.io/santa.html">
+<meta property="og:title" content="圣诞轰炸机：平安夜的礼物空投 · Shelhan"><meta property="og:image" content="https://nuaaflash.github.io/assets/santa.jpg">
+<link rel="icon" href="assets/plane.svg"><link rel="alternate" type="application/rss+xml" href="feed.xml" title="Shelhan">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}</script>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="index.html"><img width="36" height="36" src="assets/plane.svg" alt="">Shelhan</a>
+<nav><a href="index.html" >首页</a><a href="archive.html" >归档</a><a href="about.html" >关于我</a></nav>
+<button id="search" aria-label="搜索内容"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg></button><button id="theme" aria-label="切换深浅色"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button></div></header>
+<main class="wrap"><article class="reading"><a href="index.html">← 返回首页</a>
+<h1>圣诞轰炸机：平安夜的礼物空投</h1><small>Shelhan · 2026-12-24 · 游戏</small>
+<a class="play" href="santa/index.html">立即试玩圣诞轰炸机 ↗</a><p>平安夜晚上七点十分，我给 DeepSeek Harness 提了一个有点离谱的要求。让圣诞老人开一架轰炸机，飞过雪夜里的小镇，把礼物投进每一座烟囱。</p>
+<p>我又补了两句。镜头要跟在圣诞老人身后，近到能看见他的后脑勺。画面要有独立游戏的质感，从开场到结算都要做完整。</p>
+<h2>为什么非要看到后脑勺</h2>
+<p>从正上方往下看，投礼物很像在地图上点目标。把镜头挪到驾驶座后面，红帽子和围巾占了画面下方的一小块，屋顶迎面而来。烟囱只在视野里停留几秒，要转弯、调整高度，还得决定什么时候松手。</p>
+<h2>飞到烟囱上面再扔就晚了</h2>
+<p>游戏用 Three.js 绘制小镇和飞机。代码里有个我很喜欢的函数，叫 predictImpact。它先根据礼物距离烟囱口的高度、竖直速度和重力，算出礼物还要飞多久。再用这段时间乘上水平速度，就知道它在落下的同时还会向前飞多远。</p>
+<p>举个例子，如果礼物还要一秒才落到屋顶高度，水平速度是每秒 23 米，那就得提前约 23 米松手。实际玩的时候不用心算，看准星变绿，按空格投放就行。</p>
+<h2>一个小时后，起飞</h2>
+<p>从三句话到能试玩的版本，大约花了一个小时。桌面上用 WASD 或方向键控制飞机，按 Shift 加速，空格投礼物，C 切换远近视角。手机上可以横屏，用左侧摇杆飞行，右手点投放。</p>
+<p>第一次飞建议先别加速。挑一座远处的烟囱，给自己留一点调整方向的时间。等到礼物顺着弧线落进去，再试试一趟能连中几座。</p>
+<a href="archive.html">浏览全部内容 →</a></article></main>
+<footer class="wrap"><span>© 2026 Shelhan</span><a href="feed.xml"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9M6 19a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg> RSS 订阅</a></footer>
+<dialog aria-label="站内搜索"><div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><input type="search" autofocus placeholder="搜索文章、录屏和游戏" aria-label="关键词"><button aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<section><a href="cpm.html" data-text="上午 10 点 49 分，我对着电脑说：「你帮我调研一下最近一个周的 AI 新闻，然后做一个 HTML 的报告。」过了半分钟，我又问：「最近有什么电影可以推荐的吗？」
+这两个问题故意隔得很近。我想知道，桌面助手已经在忙着查资料时，还能不能听进来下一句话？换了话题，第一件事又会不会被它忘掉？
+翻开本机的任务记录，新闻报告用了约 118 秒。电影推荐在第 33 秒启动，两项任务有约 85 秒同时处于运行状态。在这段时间里，我能继续聊电影，也能听到新闻报告的进度。
+面壁智能的模型负责哪一部分
+面壁智能和 OpenBMB 团队的 MiniCPM-o 5.5 是全双工多模态模型。这里有两个容易混在一起的概念。多模态说的是它能处理声音、画面和文字。全双工说的是它在输出语音时还能继续接收输入，允许人插话、补充条件或改变主意。
+CPM-o Desktop 是把这种对话能力接到电脑上的开源应用。今天在 Windows 上跑的是本地客户端和运行时。前台通过实时 WebSocket 接口连接 MiniCPM-o 5.5，选用音频模式。后台任务模型配置为 DeepSeek Flash。我们没有在本机加载两套模型权重，也没用这次实验验证摄像头和屏幕理解。
+一句话怎样变成三个子任务
+桌面端背后有一个本地 Node.js 进程。界面通过 HTTP 和 WebSocket 跟它通信。运行时用 Cordis 插件把模型连接、工具和任务管理接在一起。理解这套架构，最直观的办法是跟着那句「做一个 HTML 报告」走一遍。
+前台先接住语音。简单计算可以直接调用工具。碰到调研、读网页、写文件这样的长任务，前台调用 delegate_task，把要求交给任务路由器。路由器要判断这句话应该新开任务，还是补充、查询或取消已有任务。
+后台收到请求后，任务模型负责决定下一步。它可以调用搜索工具，读完返回内容再决定要不要换关键词，也可以用 run_subtask 把独立的问题分出去。今天的新闻报告就分成了三路，分别查模型与产品、行业动态、技术与基础设施。
+工具返回的内容会重新进入任务上下文，供模型继续判断。前后台用异步消息总线传递请求、进度和结果。写文件需要批准时，前台还能把这个问题说出来。今天 10 点 51 分 05 秒，助手提醒我，它在等屏幕上的写文件确认。
+把两条任务放到同一条时间轴上
+[timeline]
+10:49:08　新闻报告任务创建。约十秒后，三个子任务在同一秒启动，分别耗时约 59、54 和 72 秒。
+10:49:41　电影推荐作为独立任务启动。七秒后，前台又播报了一次新闻调研进度。10:49:57，对话已经转回电影。
+10:51:06　新闻报告任务结束。工作区里能找到当天生成的 HTML 报告。电影推荐还在继续，直到 10:54:21 才结束。
+这里值得区分两件事。模型能一边说一边听，解决的是对话中的插话问题。两项任务能分别推进、先后结束，靠的是运行时维护各自的任务状态。上图展示的是任务存续时间，无法据此推算两个模型同时计算了多少秒。
+报告写完了，资料却没查全
+回看行业动态那一路，子任务在结果开头就写明了覆盖不完整。大约从第六轮开始，搜索服务连续返回 HTTP 402。再尝试直接读取网页，有些站点只拿到了导航栏。最后，这条子任务和主任务的状态都是 done。
+只看桌面上生成的 HTML，很容易错过这个细节。桌面 Agent 能把一串操作做完，报告是否可信，还得逐条看来源。对我来说，最该保留在最终页面上的，恰恰是子任务写在开头的那句提醒。
+下一次我会把验收条件直接说进第一句话里：每条新闻带原文链接和发布日期，检索失败的栏目单独列出来。这样一来，报告交到手上时，就知道先从哪里开始复核。
+资料与实测范围
+[references]">实测 CPM-o Desktop：边写报告，边聊电影<small>文章 · 2026-12-27</small></a><a href="s65.html" data-text="电视遥控器上有个很容易按到的 Home 键。做完这次移植，我却把它留给了麦克风。想回到桌面时，直接对电视说一句「回首页」就好。
+MiniSkyDive 是一个开源的桌面智能体。它能根据语音和当前屏幕上的内容，替人操作界面。项目已经有了 Android 手机版，我想试试，把它搬到客厅，能不能坐在沙发上说几句话，就从电视桌面一路走到全屏播放？
+先看一段实拍
+[video]
+留意屏幕下方那条小浮窗。电视从桌面切到视频应用，再进入详情页、开始播放，浮窗始终跟着当前画面走。这个小细节花了我不少时间。
+从投影仪到智慧屏
+最早做的是适配 ARMv7 投影仪的文字模式。先把一件事做通，让助手能在电视界面上找到控件，执行点击。在坚果投影仪上，这一步用到了厂商提供的无障碍接口。
+换到华为智慧屏 S65，目标变成了完整的语音操作。以选片为例，助手得听清我说了什么，知道屏幕上有哪些视频，再把选中的那一个点开。每换一页，它都得重新看屏幕。
+第一次录音，拿到的全是零
+这台电视同时接着 USB 麦克风，机身也有多个收音位置。按默认方式启动录音，系统选中了外接设备。程序在持续读数据，读出来的采样值却全是零。
+试过几种组合后，我给这款机型单独选了语音通信音源，优先使用机身底部的内置麦克风，以 16 kHz 单声道采集。检查实际路由、再看波形，终于能把有效的声音交给本地语音识别了。
+客厅里还需要一个随手能关掉麦克风的办法。助手运行时，按一下遥控器 Home 键就停止收音，再按一下恢复。浮窗同步显示状态，隔着几米也能确认它现在有没有在听。
+让助手看见正在播放的那一页
+S65 的系统基于 Android 10，手机版使用的无障碍截图接口要到 Android 11 才有。于是启动时先请用户授权屏幕捕获，再通过 MediaProjection 建立虚拟显示，把画面交给图像读取器。
+第一次取图又碰到了格式问题。电视输出的是 NV21，读取器期待的是 RGBA。最后改用 YUV_420_888 接收，逐个平面读取亮度和色度数据，再重排、转换，原来的视觉处理流程就能继续用了。
+这一步让我可以把刚才说的话和眼前这一屏一起交给模型。模型给出动作后，助手再通过无障碍服务执行。比如「回首页」走的是系统的 Home 操作，和手里那颗用来控制收音的实体键分开了。
+真正的考验在离开助手之后
+第一次成功回到桌面，过了大约五秒，浮窗消失了。对照系统日志才发现，电视的资源管理服务强停了整个应用。刚才建立的录音和截屏会话也一起断了。
+在这台 S65 上，我进入「应用管理 → 应用启动管理」，只把 MiniSkyDive 改成手动管理，打开「允许后台活动」，保留自启动和关联启动关闭。
+12 月 26 日再测时，每次切换后我都多等了至少十秒。回到桌面、打开第三方视频应用，原进程还在。再按遥控器关闭和恢复录音，发出回首页的口令，电视也能照做。
+坐回沙发，还有多久才会动？
+这次给直连 DeepSeek Flash 的快动作请求关掉了思考模式，并分别记录首段正文和请求结束的时间。五次调用中，四次收到正文，首段输出用了 522 到 812 毫秒。另一次在 667 毫秒后结束，没有正文，原因还没查明。
+其中一次回首页请求用了 594 毫秒，又过了 14 毫秒，日志显示动作执行成功。这个数字没算上等人说完、识别语音、截图和电视切换画面的时间。首次启动时，从开始捕获画面到录音就绪还等了约 15 秒。
+所以接下来我更想测的是，从沙发上说完最后一个字，到屏幕真的发生变化，中间究竟等了多久。至于这次移植，最让我满意的一刻就在实拍最后几秒，视频已经全屏，那个小浮窗还在，可以接着说下一句。">把 MiniSkyDive 移植到电视上<small>文章 · 2026-12-26</small></a><a href="santa.html" data-text="平安夜晚上七点十分，我给 DeepSeek Harness 提了一个有点离谱的要求。让圣诞老人开一架轰炸机，飞过雪夜里的小镇，把礼物投进每一座烟囱。
+我又补了两句。镜头要跟在圣诞老人身后，近到能看见他的后脑勺。画面要有独立游戏的质感，从开场到结算都要做完整。
+为什么非要看到后脑勺
+从正上方往下看，投礼物很像在地图上点目标。把镜头挪到驾驶座后面，红帽子和围巾占了画面下方的一小块，屋顶迎面而来。烟囱只在视野里停留几秒，要转弯、调整高度，还得决定什么时候松手。
+飞到烟囱上面再扔就晚了
+游戏用 Three.js 绘制小镇和飞机。代码里有个我很喜欢的函数，叫 predictImpact。它先根据礼物距离烟囱口的高度、竖直速度和重力，算出礼物还要飞多久。再用这段时间乘上水平速度，就知道它在落下的同时还会向前飞多远。
+举个例子，如果礼物还要一秒才落到屋顶高度，水平速度是每秒 23 米，那就得提前约 23 米松手。实际玩的时候不用心算，看准星变绿，按空格投放就行。
+一个小时后，起飞
+从三句话到能试玩的版本，大约花了一个小时。桌面上用 WASD 或方向键控制飞机，按 Shift 加速，空格投礼物，C 切换远近视角。手机上可以横屏，用左侧摇杆飞行，右手点投放。
+第一次飞建议先别加速。挑一座远处的烟囱，给自己留一点调整方向的时间。等到礼物顺着弧线落进去，再试试一趟能连中几座。">圣诞轰炸机：平安夜的礼物空投<small>游戏 · 2026-12-24</small></a><p hidden>没有找到相关内容</p></section></dialog>
+</body></html>
