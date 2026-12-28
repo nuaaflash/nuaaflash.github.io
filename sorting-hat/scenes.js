@@ -63,11 +63,21 @@ async function showScene(root,n){
 function start(){
  answers=[];chime(4);question()
 }
+// Draw each letter and its frame around the same origin, independent of font metrics.
+const choiceLetters={
+ A:'M-5.3 6 0-6 5.3 6M-3.5 2h7',
+ B:'M-4.5-6H.8C5.4-6 5.4-.4.8-.4H-4.5M.8-.4C5.75-.4 5.75 6 .8 6H-4.5V-6',
+ C:'M4.6-4.3C1.5-7.8-4.6-5.9-4.6 0S1.5 7.8 4.6 4.3',
+ D:'M-4.6-6H-1C6.5-6 6.5 6-1 6H-4.6Z'
+}
+function choiceKey(letter){
+ return `<svg class="choice-key" viewBox="-16 -16 32 32" role="img" aria-label="${letter}"><path class="diamond" d="M0-15 15 0 0 15-15 0Z"/><path d="${choiceLetters[letter]}"/></svg>`
+}
 function question(){
  const n=answers.length,[scene,q,...options]=quiz[n],idx=bank.indexOf(quiz[n])
  const order=[0,1,2,3].map(k=>(k*(idx%2?3:1)+idx+Math.floor(idx/4))%4)
  const prompt=q.replace(/。(?=.{3,13}$)/,'。<br>')
- view('quiz',`<div class="painting" data-scene="${paintings[idx]}"><div class="art preview"></div><div class="art detail"></div><div class="light"></div><div class="mist"></div><div class="choices">${order.map((a,k)=>`<button data-choice="${a}" data-corner="${k}"><span><b><i>${'ABCD'[k]}</i></b><strong>${options[a][1]}</strong></span></button>`).join('')}</div><section class="prompt"><small>${String(n+1).padStart(2,'0')} / ${quiz.length} · ${scene}</small><h2>${prompt}</h2></section><button id="prev">←　${n?'上一题':'首页'}</button></div>`)
+ view('quiz',`<div class="painting" data-scene="${paintings[idx]}"><div class="art preview"></div><div class="art detail"></div><div class="light"></div><div class="mist"></div><div class="choices">${order.map((a,k)=>`<button data-choice="${a}" data-corner="${k}"><span>${choiceKey('ABCD'[k])}<strong>${options[a][1]}</strong></span></button>`).join('')}</div><section class="prompt"><small>${String(n+1).padStart(2,'0')} / ${quiz.length} · ${scene}</small><h2>${prompt}</h2></section><button id="prev">←　${n?'上一题':'首页'}</button></div>`)
  const root=$('.painting')
  for(const b of document.querySelectorAll('[data-corner]')){
  b.onpointerenter=b.onfocus=()=>focusScene(b)
